@@ -14,8 +14,19 @@
   <a href="docs/SETTINGS.md"><b>Settings guide</b></a>
 </p>
 
-> **Documentation preview — ROM download is not available yet.**
-> A local ROM build has passed a clean setup with Google apps, restart and sleep/wake checks. Download availability is still pending. Do not flash a different ROM using this guide.
+> **Download available — two editions.** [Get the ROM →](https://github.com/hakami55/shield-portable-android81/releases/latest)
+> An earlier build of this ROM passed a clean setup with Google apps, restart and sleep/wake checks on the device. This final package passed its build, signing and package checks. Do not flash a different ROM using this guide.
+
+## Choose your edition
+
+| | **SHIELD edition** | **LineageOS edition** |
+|---|---|---|
+| Home screen | SHIELD Console | LineageOS Trebuchet launcher |
+| SHIELD settings, Quick Panel, Game Mapper, wireless controller, RothGL | Yes | No |
+| Console Mode (HDMI), fan modes, hardware and battery fixes | Yes | Yes |
+| Room for Google apps | Yes | Yes (more free space) |
+
+Everything below describes the **SHIELD edition**. The LineageOS edition is plain LineageOS 8.1 with the same hardware fixes. Changing edition later needs a clean install.
 
 ## What works
 

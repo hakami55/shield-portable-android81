@@ -2,8 +2,6 @@
 
 [← Home & features](../README.md) · [SHIELD settings](SETTINGS.md)
 
-**The ROM download is not available yet. Do not start flashing until it is available here.**
-
 Use the original SHIELD Portable with a working USB data connection and reliable charging. Back up your files and saves to a PC before starting. Unlocking or resetting can erase data. An SD card used as internal storage also needs a backup; do not format it.
 
 ## 1 Get the PC tools
@@ -14,7 +12,9 @@ Open PowerShell inside the extracted Platform Tools folder.
 
 ## 2 Get the installation files
 
-- **ROM ZIP:** not available yet.
+- **ROM ZIP, choose one** ([release page](https://github.com/hakami55/shield-portable-android81/releases/tag/android81-20261127)):
+  - [SHIELD edition](https://github.com/hakami55/shield-portable-android81/releases/download/android81-20261127/lineage-15.1-20261127-roth-SHIELD-edition.zip): SHIELD Console, SHIELD settings and Quick Panel.
+  - [LineageOS edition](https://github.com/hakami55/shield-portable-android81/releases/download/android81-20261127/lineage-15.1-20261127-roth-LineageOS-edition.zip): plain LineageOS look with the same hardware fixes.
 - **Recovery:** [TWRP 3.2.2-0 for SHIELD Portable](https://dl.twrp.me/roth/twrp-3.2.2-0-roth.img.html).
 - **Google apps, optional:** [Download MindTheGapps for ARM / Android 8.1](https://github.com/MindTheGapps/8.1.0-arm/releases/download/MindTheGapps-8.1.0-arm-20180808_153837/MindTheGapps-8.1.0-arm-20180808_153837.zip). Choose ARM, not ARM64. [Official release page](https://github.com/MindTheGapps/8.1.0-arm/releases/tag/MindTheGapps-8.1.0-arm-20180808_153837).
 - **File checks:** [SHA256SUMS.txt](../resources/SHA256SUMS.txt).
@@ -91,7 +91,7 @@ Get-FileHash .\twrp-3.2.2-0-roth.img -Algorithm SHA256
 
 Its size must be **8,384,512 bytes**, and its hash must match [the checksum list](../resources/SHA256SUMS.txt).
 
-When the ROM and its final installation instructions are available:
+Flash it:
 
 ```powershell
 .\fastboot.exe flash recovery .\twrp-3.2.2-0-roth.img
@@ -101,7 +101,16 @@ Enter **Recovery** from the SHIELD bootloader menu before returning to Android. 
 
 ## 6 Install the ROM
 
-Use the reset/install directions supplied with the ROM download. Do not guess which storage to wipe. Never select the SD card or internal shared storage just to clear an installation error.
+Copy the ROM ZIP (and Google apps, if wanted) to the SHIELD or its microSD card. Check the ROM ZIP's hash against `SHA256SUMS.txt` from the release page.
+
+In TWRP, clean the old system first. This is needed when coming from NVIDIA's software, another ROM, or the other edition:
+
+1. Tap **Wipe → Advanced Wipe**.
+2. Tick only **Dalvik / ART Cache**, **System**, **Data** and **Cache**.
+3. Do **not** tick **Internal Storage** or **Micro SDCard**.
+4. Swipe to wipe, then go back and tap **Install**.
+
+Never select the SD card or internal shared storage just to clear an installation error.
 
 Without Google apps, the installation order is **ROM ZIP → first Android boot**.
 

@@ -4,6 +4,8 @@
 
 Open **Android Settings → Shield settings**.
 
+This guide is for the **SHIELD edition**. The LineageOS edition has no Shield settings menu.
+
 ## Start here
 
 | I want to… | Open |
